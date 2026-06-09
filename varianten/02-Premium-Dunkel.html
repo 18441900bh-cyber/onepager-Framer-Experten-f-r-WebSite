@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lena Brandt — Der E-Mail-Funnel Bauplan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: oklch(0.20 0.012 70);
+    --bg-soft: oklch(0.24 0.014 70);
+    --panel: oklch(0.26 0.015 70);
+    --ink: oklch(0.95 0.01 80);
+    --ink-soft: oklch(0.74 0.012 80);
+    --line: oklch(0.34 0.014 70);
+    --gold: oklch(0.80 0.10 85);
+    --gold-deep: oklch(0.70 0.11 80);
+    --radius: 16px;
+    --maxw: 1120px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  h1, h2, h3 { font-family: "Spectral", Georgia, serif; font-weight: 500; line-height: 1.12; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(40px, 6vw, 70px); }
+  h2 { font-size: clamp(30px, 4.4vw, 48px); }
+  h3 { font-size: 22px; }
+  p { text-wrap: pretty; }
+  a { color: inherit; }
+
+  /* Nav */
+  header.nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+  .logo { font-family: "Spectral", serif; font-weight: 600; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+  .logo .mark { width: 14px; height: 14px; border: 1.5px solid var(--gold); transform: rotate(45deg); display: inline-block; }
+  .nav-links { display: flex; gap: 34px; align-items: center; font-size: 15px; color: var(--ink-soft); }
+  .nav-links a { text-decoration: none; }
+  .nav-links a:hover { color: var(--gold); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--gold); color: oklch(0.20 0.012 70); border: none; border-radius: 999px; padding: 14px 28px; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer; text-decoration: none; transition: transform .15s ease, box-shadow .2s ease; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 14px 30px -12px var(--gold-deep); }
+  .btn-sm { padding: 10px 22px; font-size: 15px; }
+  .btn-ghost { background: transparent; color: var(--gold); border: 1px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--gold); box-shadow: none; }
+  @media (max-width: 760px){ .nav-links { display: none; } }
+
+  /* Hero */
+  .hero { padding: 88px 0 72px; position: relative; }
+  .hero::after { content: ""; position: absolute; top: -10%; right: -5%; width: 480px; height: 480px; background: radial-gradient(circle, color-mix(in srgb, var(--gold) 14%, transparent), transparent 70%); pointer-events: none; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 60px; align-items: center; position: relative; }
+  .hero h1 { margin: 20px 0 22px; }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero .lede { font-size: 20px; color: var(--ink-soft); max-width: 32ch; }
+  .trust { display: flex; align-items: center; gap: 12px; margin-top: 30px; color: var(--ink-soft); font-size: 15px; }
+  .stars { color: var(--gold); letter-spacing: 2px; }
+
+  /* Form */
+  .form-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px; box-shadow: 0 40px 80px -40px rgba(0,0,0,0.6); }
+  .form-card h3 { margin-bottom: 4px; }
+  .form-card .sub { color: var(--ink-soft); font-size: 15px; margin-bottom: 22px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; color: var(--ink-soft); letter-spacing: 0.02em; }
+  .field input { width: 100%; padding: 15px 16px; font-size: 16px; font-family: inherit; border: 1px solid var(--line); border-radius: 11px; background: var(--bg); color: var(--ink); transition: border .15s ease, box-shadow .15s ease; }
+  .field input::placeholder { color: oklch(0.55 0.01 80); }
+  .field input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent); }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink-soft); margin: 16px 0 20px; }
+  .consent input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--gold); flex-shrink: 0; }
+  .consent a { color: var(--gold); }
+  .form-card .btn { width: 100%; }
+  .lf-error { color: oklch(0.75 0.15 35); font-size: 14px; margin-bottom: 12px; display: none; }
+  .form-note { text-align: center; font-size: 12.5px; color: var(--ink-soft); margin-top: 14px; }
+  .lf-success { background: color-mix(in srgb, var(--gold) 12%, var(--panel)); border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: var(--radius); padding: 34px; }
+  .lf-success .check { width: 48px; height: 48px; border-radius: 50%; background: var(--gold); color: var(--bg); display: grid; place-items: center; font-size: 24px; margin-bottom: 18px; }
+  .lf-success h3 { margin-bottom: 8px; }
+  .lf-success p { color: var(--ink-soft); font-size: 16px; }
+  .lf-success .muted { font-size: 13px; margin-top: 16px; color: var(--gold); font-weight: 600; }
+
+  section { padding: 90px 0; }
+  .section-head { max-width: 56ch; margin-bottom: 50px; }
+  .section-head h2 { margin: 14px 0 14px; }
+  .section-head p { color: var(--ink-soft); font-size: 19px; }
+
+  /* PDF */
+  .pdf-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: center; }
+  .pdf-mock { aspect-ratio: 3/4; border-radius: 12px; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7); overflow: hidden; transform: rotate(-2.5deg); border: 1px solid var(--line); }
+  .ph { width: 100%; height: 100%; background-image: repeating-linear-gradient(45deg, var(--bg-soft) 0 12px, var(--panel) 12px 24px); display: grid; place-items: center; color: var(--ink-soft); font-family: ui-monospace, Menlo, monospace; font-size: 13px; text-align: center; }
+  .checklist { list-style: none; display: grid; gap: 18px; }
+  .checklist li { display: flex; gap: 16px; align-items: flex-start; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist .ic { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-size: 15px; font-weight: 700; font-family: "Spectral", serif; }
+  .checklist strong { display: block; font-size: 18px; }
+  .checklist span.d { color: var(--ink-soft); font-size: 15px; }
+
+  /* Benefits */
+  .benefits { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .bgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .bcard { background: var(--bg); padding: 30px; }
+  .bcard .num { font-family: "Spectral", serif; font-size: 34px; color: var(--gold); }
+  .bcard h3 { margin: 12px 0 8px; font-size: 19px; font-family: "Manrope", sans-serif; font-weight: 700; }
+  .bcard p { font-size: 15px; color: var(--ink-soft); }
+  @media (max-width: 860px){ .bgrid { grid-template-columns: repeat(2, 1fr); } }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 60px; align-items: center; }
+  .portrait { aspect-ratio: 4/5; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  .about-grid p { color: var(--ink-soft); font-size: 18px; margin-top: 18px; }
+  .about-grid p strong { color: var(--ink); font-weight: 600; }
+  .about-grid .sig { font-family: "Spectral", serif; font-style: italic; font-size: 26px; color: var(--gold); margin-top: 24px; }
+
+  /* Quotes */
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .quote { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+  .quote .stars { font-size: 14px; margin-bottom: 14px; }
+  .quote p { font-size: 16px; font-family: "Spectral", serif; font-style: italic; }
+  .quote .who { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
+  .quote .who .av { width: 40px; height: 40px; border-radius: 50%; background: var(--bg-soft); }
+  .quote .who b { display: block; font-size: 14px; }
+  .quote .who span { font-size: 13px; color: var(--ink-soft); }
+  @media (max-width: 860px){ .quotes { grid-template-columns: 1fr; } .pdf-grid, .hero-grid, .about-grid { grid-template-columns: 1fr; } }
+
+  /* FAQ */
+  .faq { max-width: 780px; margin: 0 auto; }
+  details { border-bottom: 1px solid var(--line); padding: 24px 0; }
+  summary { font-size: 20px; font-weight: 600; font-family: "Spectral", serif; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary .plus { font-size: 26px; color: var(--gold); transition: transform .2s ease; line-height: 1; }
+  details[open] summary .plus { transform: rotate(45deg); }
+  details p { color: var(--ink-soft); font-size: 16px; margin-top: 14px; max-width: 66ch; }
+
+  /* CTA */
+  .cta { border: 1px solid var(--gold); background: color-mix(in srgb, var(--gold) 8%, var(--bg)); border-radius: 24px; padding: 66px; text-align: center; position: relative; overflow: hidden; }
+  .cta p { color: var(--ink-soft); font-size: 19px; max-width: 48ch; margin: 16px auto 30px; }
+  .cta-form { display: flex; gap: 10px; max-width: 470px; margin: 0 auto; }
+  .cta-form input { flex: 1; padding: 16px 18px; border-radius: 999px; border: 1px solid var(--line); font-size: 16px; font-family: inherit; background: var(--bg); color: var(--ink); }
+  .cta-form input:focus { outline: none; border-color: var(--gold); }
+  .cta-form .btn { white-space: nowrap; }
+  .cta .consent { justify-content: center; max-width: 470px; margin: 16px auto 0; }
+  .cta .lf-success { max-width: 480px; margin: 0 auto; }
+
+  /* Footer */
+  footer { padding: 56px 0 64px; border-top: 1px solid var(--line); }
+  .foot-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .foot-inner .links { display: flex; gap: 26px; font-size: 15px; color: var(--ink-soft); }
+  .foot-inner .links a { text-decoration: none; }
+  .foot-inner .links a:hover { color: var(--gold); }
+  .foot-note { font-size: 13px; color: var(--ink-soft); margin-top: 24px; max-width: 72ch; }
+  @media (max-width: 560px){ .cta-form { flex-direction: column; } .cta { padding: 44px 26px; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="logo"><span class="mark"></span>Lena Brandt</div>
+    <nav class="nav-links">
+      <a href="#bauplan">Der Bauplan</a>
+      <a href="#vorteile">Vorteile</a>
+      <a href="#ueber">Über mich</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#hero" class="btn btn-sm">Gratis sichern</a>
+  </div>
+</header>
+
+<main id="hero">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Kostenloser Download · 24 Seiten</span>
+        <h1>Eine E-Mail-Liste, die <em>wirklich verkauft.</em></h1>
+        <p class="lede">Der Bauplan: In 7 Schritten zum E-Mail-Funnel, der aus Besuchern zahlende Kund:innen macht – elegant, planbar, ohne Rätselraten.</p>
+        <div class="trust">
+          <span class="stars">★★★★★</span>
+          <span>Von über 3.200 Selbstständigen genutzt.</span>
+        </div>
+      </div>
+      <div>
+        <div class="form-card">
+          <h3>Bauplan gratis sichern</h3>
+          <p class="sub">Trag dich ein – das PDF landet sofort in deinem Postfach.</p>
+          <form class="lead-form" novalidate>
+            <div class="field"><label for="name1">Vorname (optional)</label><input type="text" id="name1" placeholder="Wie heißt du?" /></div>
+            <div class="field"><label for="email1">E-Mail-Adresse</label><input type="email" class="lf-email" id="email1" placeholder="du@beispiel.de" required /></div>
+            <div class="lf-error"></div>
+            <label class="consent"><input type="checkbox" class="lf-consent" /><span>Ja, schick mir den Bauplan und gelegentlich E-Mail-Tipps. Widerruf jederzeit möglich. Es gilt die <a href="#datenschutz">Datenschutzerklärung</a>.</span></label>
+            <button type="submit" class="btn">Bauplan gratis sichern</button>
+            <p class="form-note">Double-Opt-In · Kein Spam · Jederzeit abbestellbar</p>
+          </form>
+          <div class="lf-success" hidden>
+            <div class="check">✓</div>
+            <h3>Fast geschafft!</h3>
+            <p>Wir haben eine Bestätigungs-E-Mail an <strong data-email></strong> geschickt. Klick auf den Link darin – danach landet dein Bauplan sofort im Postfach.</p>
+            <p class="muted">Double-Opt-In · DSGVO-konform</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bauplan">
+    <div class="wrap">
+      <div class="pdf-grid">
+        <div class="pdf-mock"><div class="ph">[ PDF-Cover<br />„Der E-Mail-Funnel Bauplan"<br />Platzhalter ]</div></div>
+        <div>
+          <span class="eyebrow">Das bekommst du</span>
+          <h2 style="margin:14px 0 30px;">24 Seiten, die du sofort umsetzen kannst.</h2>
+          <ul class="checklist">
+            <li><span class="ic">1</span><div><strong>Die 7-Schritte-Funnel-Struktur</strong><span class="d">Vom ersten Opt-In bis zum Verkauf – Schritt für Schritt.</span></div></li>
+            <li><span class="ic">2</span><div><strong>Fertige Vorlagen</strong><span class="d">Willkommens-Sequenz &amp; Betreffzeilen zum Kopieren.</span></div></li>
+            <li><span class="ic">3</span><div><strong>Die häufigsten DSGVO-Fehler</strong><span class="d">Und wie du sie sicher vermeidest – mit Double-Opt-In.</span></div></li>
+            <li><span class="ic">4</span><div><strong>Technisches Setup mit Klaviyo</strong><span class="d">Checkliste, damit alles automatisch läuft.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits" id="vorteile">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Warum der Bauplan</span>
+        <h2>Klarheit statt Tool-Chaos.</h2>
+        <p>Keine 20 Tabs offen, kein Theoriewälzer. Nur die Schritte, die wirklich zählen.</p>
+      </div>
+      <div class="bgrid">
+        <div class="bcard"><div class="num">01</div><h3>In 30 Minuten startklar</h3><p>Direkt umsetzbar – auch neben dem Tagesgeschäft.</p></div>
+        <div class="bcard"><div class="num">02</div><h3>In der Praxis erprobt</h3><p>Mit echten Kund:innen getestet und verfeinert.</p></div>
+        <div class="bcard"><div class="num">03</div><h3>100 % DSGVO-konform</h3><p>Double-Opt-In von Anfang an richtig eingerichtet.</p></div>
+        <div class="bcard"><div class="num">04</div><h3>Kein Vorwissen nötig</h3><p>Verständlich erklärt – auch ohne Technik-Background.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ueber">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="portrait"><div class="ph">[ Portrait<br />Lena Brandt<br />Platzhalter ]</div></div>
+        <div>
+          <span class="eyebrow">Über mich</span>
+          <h2 style="margin-top:14px;">Hi, ich bin Lena.</h2>
+          <p>Seit über acht Jahren helfe ich Selbstständigen und kleinen Teams, mit <strong>E-Mail-Marketing planbar Kund:innen zu gewinnen</strong> – ohne Werbebudget zu verbrennen.</p>
+          <p>In diesem Bauplan steckt alles, was ich sonst in bezahlten Workshops zeige: das System, die Vorlagen und die Fehler, die du dir sparen kannst.</p>
+          <div class="sig">Lena</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Stimmen</span><h2>Was andere damit erreicht haben.</h2></div>
+      <div class="quotes">
+        <div class="quote"><div class="stars">★★★★★</div><p>„Endlich ein Funnel, den ich verstehe. Nach zwei Wochen kamen die ersten Anfragen über meine Liste."</p><div class="who"><div class="av"></div><div><b>Marie K.</b><span>Coachin</span></div></div></div>
+        <div class="quote"><div class="stars">★★★★★</div><p>„Die Vorlagen haben mir Wochen gespart. Das Setup mit Klaviyo lief in einem Nachmittag."</p><div class="who"><div class="av"></div><div><b>Tobias R.</b><span>Berater</span></div></div></div>
+        <div class="quote"><div class="stars">★★★★★</div><p>„Verständlich, ehrlich, ohne Hype. Genau so wünscht man sich einen Gratis-Guide."</p><div class="who"><div class="av"></div><div><b>Sandra L.</b><span>Shop-Inhaberin</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center; margin: 0 auto 50px;"><span class="eyebrow">Häufige Fragen</span><h2>Gut zu wissen.</h2></div>
+      <div class="faq">
+        <details open><summary>Ist der Download wirklich kostenlos?<span class="plus">+</span></summary><p>Ja, komplett kostenlos. Du trägst nur deine E-Mail-Adresse ein und erhältst den Bauplan als PDF – ohne versteckte Kosten.</p></details>
+        <details><summary>Wie bekomme ich das PDF?<span class="plus">+</span></summary><p>Nach der Eintragung erhältst du eine E-Mail zur Bestätigung (Double-Opt-In). Sobald du den Link darin angeklickt hast, landet der Bauplan sofort in deinem Postfach.</p></details>
+        <details><summary>Bekomme ich danach ständig Werbung?<span class="plus">+</span></summary><p>Nein. Du erhältst gelegentlich nützliche Tipps rund um E-Mail-Marketing. Jede E-Mail enthält einen Abmelde-Link – ein Klick genügt.</p></details>
+        <details><summary>Wie werden meine Daten verarbeitet?<span class="plus">+</span></summary><p>DSGVO-konform. Der Versand läuft über Klaviyo, deine Daten werden ausschließlich für den Versand des Bauplans und der Tipps genutzt. Details findest du in der Datenschutzerklärung.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <span class="eyebrow">Jetzt starten</span>
+        <h2 style="margin-top:14px;">Bereit für planbares Wachstum?</h2>
+        <p>Hol dir den E-Mail-Funnel Bauplan und leg noch heute los.</p>
+        <form class="lead-form cta-form">
+          <input type="email" class="lf-email" placeholder="du@beispiel.de" required />
+          <button type="submit" class="btn">Gratis sichern</button>
+        </form>
+        <label class="consent"><input type="checkbox" class="lf-consent" /><span>Ja, ich stimme dem Erhalt des Bauplans &amp; gelegentlicher Tipps zu (<a href="#datenschutz">Datenschutz</a>).</span></label>
+        <div class="lf-error"></div>
+        <div class="lf-success" hidden><h3>Fast geschafft!</h3><p>Bestätige bitte die E-Mail an <strong data-email></strong>, dann ist der Bauplan unterwegs.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="datenschutz">
+  <div class="wrap">
+    <div class="foot-inner">
+      <div class="logo"><span class="mark"></span>Lena Brandt</div>
+      <div class="links"><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Kontakt</a></div>
+    </div>
+    <p class="foot-note">© 2026 Lena Brandt. Mit der Eintragung deiner E-Mail-Adresse erklärst du dich mit dem Versand des Bauplans sowie gelegentlicher Tipps einverstanden (Double-Opt-In). Eine Abmeldung ist jederzeit möglich. Der Versand erfolgt DSGVO-konform über Klaviyo.</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.lead-form').forEach(function(form){
+    var email = form.querySelector('.lf-email');
+    var scope = form.closest('.form-card, .cta') || form.parentElement;
+    var consent = form.querySelector('.lf-consent') || scope.querySelector('.lf-consent');
+    var err = scope.querySelector('.lf-error');
+    var success = scope.querySelector('.lf-success');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var msg = '';
+      var val = (email.value || '').trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val)) msg = 'Bitte gib eine gültige E-Mail-Adresse ein.';
+      else if(consent && !consent.checked) msg = 'Bitte stimme der Verarbeitung deiner Daten zu.';
+      if(msg){ if(err){ err.textContent = msg; err.style.display = 'block'; } return; }
+      if(err) err.style.display = 'none';
+      form.style.display = 'none';
+      var label = scope.querySelector('.consent');
+      if(label) label.style.display = 'none';
+      if(success){ success.hidden = false; success.querySelectorAll('[data-email]').forEach(function(s){ s.textContent = val; }); }
+    });
+  });
+</script>
+</body>
+</html>
